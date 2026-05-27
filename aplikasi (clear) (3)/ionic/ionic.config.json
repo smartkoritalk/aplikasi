@@ -1,0 +1,7 @@
+{
+  "name": "smartkoritalk",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

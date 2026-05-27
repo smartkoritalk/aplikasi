@@ -1,0 +1,515 @@
+<ion-header class="ion-no-border">
+
+  <ion-toolbar>
+
+    <ion-title>Listening Quiz</ion-title>
+
+  </ion-toolbar>
+
+</ion-header>
+
+
+
+<ion-content [fullscreen]="true" class="quiz-bg">
+
+
+
+  <!-- ========================= -->
+
+  <!-- LEVEL SELECT -->
+
+  <!-- ========================= -->
+
+
+
+  <div
+
+    class="level-container"
+
+    *ngIf="!quizStarted && !quizFinished"
+
+  >
+
+
+
+    <div class="welcome-card">
+
+
+
+      <h1>안녕하세요 👋</h1>
+
+
+
+      <p>Pilih level listening kamu</p>
+
+
+
+      <div class="level-grid">
+
+
+
+        <!-- PEMULA -->
+
+        <div
+
+          class="level-card"
+
+          [class.active]="selectedLevel === 'pemula'"
+
+          (click)="selectedLevel = 'pemula'"
+
+        >
+
+          <div class="emoji">🌱</div>
+
+
+
+          <div class="text-box">
+
+            <h3>Beginner</h3>
+
+            <span>Pemula</span>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- MENENGAH -->
+
+        <div
+
+          class="level-card"
+
+          [class.active]="selectedLevel === 'menengah'"
+
+          (click)="selectedLevel = 'menengah'"
+
+        >
+
+          <div class="emoji">🔥</div>
+
+
+
+          <div class="text-box">
+
+            <h3>Intermediate</h3>
+
+            <span>Menengah</span>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- MAHIR -->
+
+        <div
+
+          class="level-card"
+
+          [class.active]="selectedLevel === 'mahir'"
+
+          (click)="selectedLevel = 'mahir'"
+
+        >
+
+          <div class="emoji">👑</div>
+
+
+
+          <div class="text-box">
+
+            <h3>Advanced</h3>
+
+            <span>Mahir</span>
+
+          </div>
+
+        </div>
+
+
+
+      </div>
+
+
+
+      <ion-button
+
+        expand="block"
+
+        class="start-btn"
+
+        (click)="startQuiz()"
+
+      >
+
+        Mulai Listening Quiz
+
+      </ion-button>
+
+
+
+    </div>
+
+
+
+  </div>
+
+
+
+  <!-- ========================= -->
+
+  <!-- QUIZ -->
+
+  <!-- ========================= -->
+
+
+
+  <div
+
+    *ngIf="quizStarted && !quizFinished && currentQuestion"
+
+    class="quiz-wrapper"
+
+  >
+
+
+
+    <!-- TOP -->
+
+    <div class="progress-box">
+
+
+
+      <span>
+
+        Pertanyaan {{ currentIndex + 1 }}/{{ questions.length }}
+
+      </span>
+
+
+
+      <span>
+
+        Skor: {{ score }}
+
+      </span>
+
+
+
+    </div>
+
+
+
+    <!-- AUDIO CARD -->
+
+    <div class="audio-card">
+
+
+
+      <button
+
+        class="sound-button"
+
+        (click)="playAudio()"
+
+      >
+
+        <ion-icon name="volume-high-outline"></ion-icon>
+
+      </button>
+
+
+
+      <h2>Tap to Listen</h2>
+
+
+
+      <p>
+
+        Dengarkan pronunciation bahasa Korea
+
+      </p>
+
+
+
+    </div>
+
+
+
+    <!-- OPTIONS -->
+
+    <div class="options">
+
+
+
+      <button
+
+        class="option-btn"
+
+        *ngFor="let option of currentQuestion.options"
+
+        (click)="answer(option)"
+
+        [disabled]="selectedAnswer"
+
+        [ngClass]="{
+
+          'correct': selectedAnswer && option === currentQuestion.answer,
+
+          'wrong': selectedAnswer === option && option !== currentQuestion.answer
+
+        }"
+
+      >
+
+
+
+        {{ option }}
+
+
+
+      </button>
+
+
+
+    </div>
+
+
+
+    <!-- RESULT -->
+
+    <div
+
+      *ngIf="showResult"
+
+      class="result-box"
+
+    >
+
+
+
+      <h2>
+
+
+
+        {{ isCorrect ? '✨ Correct!' : '😢 Wrong Answer' }}
+
+
+
+      </h2>
+
+
+
+      <div class="meaning-box">
+
+
+
+        <div class="korean-word">
+
+          {{ currentQuestion.word }}
+
+        </div>
+
+
+
+        <div class="meaning-text">
+
+          {{ currentQuestion.answer }}
+
+        </div>
+
+
+
+      </div>
+
+
+
+      <ion-button
+
+        expand="block"
+
+        class="next-btn"
+
+        (click)="nextQuestion()"
+
+      >
+
+
+
+        {{
+
+          currentIndex + 1 < questions.length
+
+            ? 'Selanjutnya'
+
+            : 'Selesai'
+
+        }}
+
+
+
+      </ion-button>
+
+
+
+    </div>
+
+
+
+  </div>
+
+
+
+  <!-- ========================= -->
+
+  <!-- FINISH -->
+
+  <!-- ========================= -->
+
+
+
+  <div
+
+    *ngIf="quizFinished"
+
+    class="result-container"
+
+  >
+
+
+
+    <div class="result-card">
+
+
+
+      <h1>🎉 Quiz Finished</h1>
+
+
+
+      <h2>{{ score }}/{{ questions.length }}</h2>
+
+
+
+      <p>Listening Score</p>
+
+
+
+      <div class="result-stats">
+
+
+
+        <div class="result-item">
+
+
+
+          <strong>
+
+            {{ score }}
+
+          </strong>
+
+
+
+          <span>
+
+            Correct
+
+          </span>
+
+
+
+        </div>
+
+
+
+        <div class="result-item">
+
+
+
+          <strong>
+
+            {{ questions.length }}
+
+          </strong>
+
+
+
+          <span>
+
+            Questions
+
+          </span>
+
+
+
+        </div>
+
+
+
+        <div class="result-item">
+
+
+
+          <strong>
+
+            {{
+
+              (score / questions.length) * 100
+
+              | number:'1.0-0'
+
+            }}%
+
+          </strong>
+
+
+
+          <span>
+
+            Accuracy
+
+          </span>
+
+
+
+        </div>
+
+
+
+      </div>
+
+
+
+      <ion-button
+
+        expand="block"
+
+        class="restart-btn"
+
+        (click)="quizStarted = false; quizFinished = false"
+
+      >
+
+
+
+        Main Lagi
+
+
+
+      </ion-button>
+
+
+
+    </div>
+
+
+
+  </div>
+
+
+
+</ion-content>

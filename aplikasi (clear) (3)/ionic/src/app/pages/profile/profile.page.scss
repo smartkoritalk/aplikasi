@@ -1,0 +1,142 @@
+// ==========================================================================
+// CONFIGURATIONS (Variables & Mixins)
+// ==========================================================================
+$gradient-bg: linear-gradient(180deg, #f6d365 0%, #fda085 100%);
+$glass-background: rgba(255, 255, 255, 0.2);
+$glass-border: 1px solid rgba(255, 255, 255, 0.3);
+$glass-blur: blur(14px);
+
+@mixin glass-effect($bg: $glass-background, $blur: $glass-blur, $border: $glass-border) {
+  background: $bg;
+  backdrop-filter: $blur;
+  border: $border;
+}
+
+// ==========================================================================
+// COMPONENT STYLES
+// ==========================================================================
+.profile-bg {
+  --background: #{$gradient-bg};
+}
+
+.header {
+  text-align: center;
+  padding: 40px 20px;
+  color: white;
+
+  h1 {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 4px 0;
+  }
+
+  p {
+    opacity: 0.9;
+    margin: 0;
+  }
+}
+
+// Gaya interaktif untuk pembungkus Avatar
+.avatar-container {
+  margin-bottom: 15px;
+  display: inline-block;
+  cursor: pointer;
+  position: relative;
+
+  .profile-image, 
+  .avatar {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto;
+    border-radius: 50%;
+    object-fit: cover; // Memastikan foto tidak lonjong/gepeng
+    @include glass-effect(rgba(255, 255, 255, 0.25), blur(10px), 2px solid rgba(255, 255, 255, 0.3));
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  // Efek feedback visual saat tombol avatar ditekan
+  &:active .profile-image,
+  &:active .avatar {
+    transform: scale(0.96);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+  }
+
+  .avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+  }
+
+  // Teks pemanis di bawah lingkaran foto
+  .upload-hint {
+    display: block;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 8px;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.glass-card {
+  margin: 20px;
+  padding: 24px;
+  border-radius: 28px;
+  color: white;
+  animation: fadeUp 0.5s ease forwards;
+  
+  @include glass-effect;
+
+  h2 {
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 15px;
+  }
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+
+  .stat-item {
+    text-align: center;
+    flex: 1;
+
+    h3 {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 0 0 4px 0;
+    }
+
+    p {
+      opacity: 0.8;
+      margin: 0;
+      font-size: 14px;
+    }
+  }
+}
+
+.action-card {
+  margin: 20px;
+  padding: 20px;
+  border-radius: 28px;
+  background: white;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+// ==========================================================================
+// ANIMATIONS
+// ==========================================================================
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,64 @@
+<ion-content [fullscreen]="true" class="profile-bg">
+
+  <div class="header">
+
+    <div class="avatar-container" (click)="fileInput.click()">
+      
+      <img
+        *ngIf="user?.photo"
+        [src]="user.photo"
+        class="profile-image"
+      />
+
+      <div *ngIf="!user?.photo" class="avatar">
+        👤
+      </div>
+
+      <span class="upload-hint">Ketuk untuk ubah foto</span>
+    </div>
+
+    <input
+      #fileInput
+      type="file"
+      accept="image/*"
+      (change)="onFileSelected($event)"
+      style="display: none;"
+    />
+
+    <h1>{{ user?.name }}</h1>
+    <p>{{ user?.email }}</p>
+
+  </div>
+
+  <div class="glass-card">
+    <h2>📊 Learning Stats</h2>
+
+    <div class="stats">
+      <div class="stat-item">
+        <h3>{{ progress?.level || 1 }}</h3>
+        <p>Level</p>
+      </div>
+
+      <div class="stat-item">
+        <h3>{{ progress?.xp || 0 }}</h3>
+        <p>XP</p>
+      </div>
+
+      <div class="stat-item">
+        <h3>{{ progress?.streak_days || 0 }}</h3>
+        <p>Streak</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-card">
+    <ion-button
+      expand="block"
+      color="danger"
+      (click)="logout()"
+    >
+      Logout
+    </ion-button>
+  </div>
+
+</ion-content>

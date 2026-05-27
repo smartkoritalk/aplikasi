@@ -1,0 +1,7 @@
+{
+  "name": "KvocabApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

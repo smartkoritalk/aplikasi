@@ -1,0 +1,155 @@
+.dashboard-bg {
+  --background: linear-gradient(
+    180deg,
+    #ffdde1 0%,
+    #ee9ca7 100%
+  );
+}
+
+.header {
+  padding: 30px 20px 10px;
+  color: white;
+
+  h1 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+
+  p {
+    opacity: 0.9;
+  }
+}
+
+.glass-card {
+  margin: 20px;
+  padding: 20px;
+
+  border-radius: 24px;
+
+  background: rgba(255,255,255,0.2);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255,255,255,0.3);
+
+  color: white;
+
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+
+  animation: fadeUp 0.6s ease;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.stat-box {
+  text-align: center;
+
+  h3 {
+    font-size: 28px;
+    font-weight: bold;
+  }
+
+  p {
+    font-size: 14px;
+    opacity: 0.8;
+  }
+}
+
+.action-card {
+  margin: 20px;
+  padding: 20px;
+
+  border-radius: 24px;
+
+  background: white;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+
+  animation: fadeUp 0.9s ease;
+}
+
+.quiz-btn {
+  margin-top: 20px;
+
+  --background: linear-gradient(
+    90deg,
+    #ff758c,
+    #ff7eb3
+  );
+
+  --border-radius: 16px;
+
+  height: 50px;
+
+  font-weight: bold;
+}
+
+.progress-btn {
+  margin-top: 12px;
+
+    --background: linear-gradient(
+    90deg,
+    #ff758c,
+    #ff7eb3
+  );
+
+  --border-radius: 16px;
+
+  height: 50px;
+
+  font-weight: bold;
+}
+
+.profile-btn {
+  margin-top: 12px;
+
+    --background: linear-gradient(
+    90deg,
+    #ff758c,
+    #ff7eb3
+  );
+
+  --border-radius: 16px;
+
+  height: 50px;
+
+  font-weight: bold;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.listening-btn {
+
+  margin-top: 14px;
+
+  height: 54px;
+
+  --border-radius: 18px;
+
+  font-weight: bold;
+
+  --background:
+    linear-gradient(
+      90deg,
+      #ff758c,
+      #ff7eb3
+    );
+
+  box-shadow:
+    0 8px 20px rgba(255, 117, 140, 0.35);
+}

@@ -1,0 +1,120 @@
+<ion-content [fullscreen]="true" class="dashboard-bg">
+
+  <!-- HEADER -->
+  <div class="header">
+    <ion-button
+      fill="clear"
+      class="music-btn"
+      (click)="toggleMusic()"
+    >
+      {{ isMuted ? '🔇' : '🎵' }}
+    </ion-button>
+    <h1>
+      안녕 👋
+    </h1>
+
+    <p>
+      Welcome back to K-Vocab
+    </p>
+
+  </div>
+
+  <!-- PROFILE CARD -->
+  <div class="glass-card">
+
+    <h2>
+      🔥 Learning Progress
+    </h2>
+
+    <div class="stats">
+
+      <div class="stat-box">
+
+        <h3>
+          {{ progress?.level || 1 }}
+        </h3>
+
+        <p>
+          Level
+        </p>
+
+      </div>
+
+      <div class="stat-box">
+
+        <h3>
+          {{ progress?.xp || 0 }}
+        </h3>
+
+        <p>
+          XP
+        </p>
+
+      </div>
+
+      <div class="stat-box">
+
+        <h3>
+          {{ progress?.streak_days || 0 }}
+        </h3>
+
+        <p>
+          Streak
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ACTION CARD -->
+  <div class="action-card">
+
+    <h2>
+      🎮 Ready to Learn?
+    </h2>
+
+    <!-- QUIZ BIASA -->
+    <ion-button
+      expand="block"
+      class="quiz-btn"
+      routerLink="/quiz">
+
+      📝 Kuis Pilihan Ganda
+
+    </ion-button>
+
+    <!-- LISTENING QUIZ -->
+    <ion-button
+      expand="block"
+      class="listening-btn"
+      routerLink="/listening">
+
+      🎧 Listening Quiz
+
+    </ion-button>
+
+    <!-- PROGRESS -->
+    <ion-button
+      expand="block"
+      class="progress-btn"
+      routerLink="/progress">
+
+      📈 Lihat Progress
+
+    </ion-button>
+
+    <!-- PROFILE -->
+    <ion-button
+      expand="block"
+      class="profile-btn"
+      routerLink="/profile">
+
+      👤 Lihat Profil
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

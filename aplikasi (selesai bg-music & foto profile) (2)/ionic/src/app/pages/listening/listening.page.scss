@@ -1,0 +1,750 @@
+ion-content.quiz-bg {
+  --background:
+    linear-gradient(
+      180deg,
+      #fff5f8 0%,
+      #f8f5ff 100%
+    );
+
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+/* ====================== */
+/* BACKGROUND EFFECT */
+/* ====================== */
+
+.quiz-bg::before,
+.quiz-bg::after {
+  content: '';
+
+  position: fixed;
+
+  width: 220px;
+  height: 220px;
+
+  border-radius: 50%;
+
+  filter: blur(80px);
+
+  z-index: 0;
+}
+
+.quiz-bg::before {
+  top: -60px;
+  left: -60px;
+
+  background:
+    rgba(255, 126, 179, 0.25);
+}
+
+.quiz-bg::after {
+  bottom: -60px;
+  right: -60px;
+
+  background:
+    rgba(115, 102, 255, 0.18);
+}
+
+/* ====================== */
+/* Layout */
+/* ====================== */
+
+.quiz-container {
+  position: relative;
+  z-index: 2;
+
+  padding: 22px;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100%;
+}
+
+/* ====================== */
+/* LEVEL CONTAINER */
+/* ====================== */
+
+.level-container {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100%;
+
+  padding: 24px 20px;
+}
+
+/* ====================== */
+/* QUIZ WRAPPER */
+/* ====================== */
+
+.quiz-wrapper {
+  padding: 24px 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100%;
+}
+
+/* ====================== */
+/* RESULT CONTAINER */
+/* ====================== */
+
+.result-container {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100%;
+
+  padding: 24px 20px;
+}
+
+/* ====================== */
+/* CARD STYLE */
+/* ====================== */
+
+.header-section,
+.level-section,
+.progress-card,
+.audio-section,
+.result-box,
+.finish-card,
+.welcome-card,
+.audio-card,
+.result-card {
+  background:
+    rgba(255,255,255,0.75);
+
+  backdrop-filter: blur(18px);
+
+  border:
+    1px solid rgba(255,255,255,0.4);
+
+  border-radius: 28px;
+
+  padding: 24px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.07);
+
+  margin-bottom: 18px;
+}
+
+.welcome-card,
+.result-card {
+  width: 100%;
+
+  max-width: 480px;
+
+  margin-bottom: 0;
+}
+
+/* ====================== */
+/* Header */
+/* ====================== */
+
+.header-section {
+  text-align: center;
+}
+
+.k-badge {
+  display: inline-block;
+
+  background: #fff0f5;
+
+  color: #ff6f9f;
+
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  margin-bottom: 14px;
+}
+
+.header-section h1 {
+  font-size: 28px;
+
+  font-weight: 700;
+
+  color: #111;
+
+  margin-bottom: 8px;
+}
+
+.header-section p {
+  color: #666;
+
+  font-size: 14px;
+
+  margin: 0;
+}
+
+/* ====================== */
+/* Level */
+/* ====================== */
+
+.level-section {
+  text-align: center;
+}
+
+.level-section p {
+  color: #666;
+
+  font-size: 14px;
+
+  margin-bottom: 18px;
+}
+
+.level-grid {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+
+  margin: 20px 0;
+}
+
+.level-card {
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 18px 20px;
+
+  background:
+    rgba(255,255,255,0.85);
+
+  border-radius: 22px;
+
+  border: 2px solid transparent;
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.05);
+
+  transition: all 0.25s ease;
+
+  cursor: pointer;
+
+  text-align: left;
+}
+
+.level-card:hover {
+  transform: translateY(-2px);
+}
+
+.level-card.active {
+  border: 2px solid #ff7ea5;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fff0f6,
+      #f7f3ff
+    );
+
+  box-shadow:
+    0 10px 24px rgba(255,126,165,0.16);
+}
+
+.level-card .emoji {
+  font-size: 30px;
+
+  min-width: 42px;
+
+  text-align: center;
+}
+
+.level-card .text-box {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+}
+
+.level-card h3 {
+  margin: 0;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  color: #222;
+}
+
+.level-card span {
+  margin-top: 4px;
+
+  font-size: 13px;
+
+  color: #777;
+}
+
+/* ====================== */
+/* Buttons */
+/* ====================== */
+
+.start-btn,
+.next-btn,
+.dashboard-btn,
+.restart-btn {
+  --background:
+    linear-gradient(
+      135deg,
+      #ff6cab,
+      #7366ff
+    );
+
+  --border-radius: 18px;
+
+  height: 52px;
+
+  font-weight: 600;
+
+  font-size: 15px;
+
+  margin-top: 12px;
+}
+
+/* ====================== */
+/* Progress */
+/* ====================== */
+
+.progress-box,
+.progress-text {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 12px;
+
+  font-weight: 600;
+
+  color: #555;
+}
+
+.progress-box {
+  background:
+    rgba(255,255,255,0.75);
+
+  backdrop-filter: blur(18px);
+
+  border-radius: 20px;
+
+  padding: 16px 20px;
+
+  margin-bottom: 20px;
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.05);
+}
+
+.progress-text strong {
+  color: #ff758c;
+}
+
+ion-progress-bar {
+  --progress-background: #ffc9d8;
+
+  --background: #f1f3f6;
+
+  height: 10px;
+
+  border-radius: 12px;
+}
+
+/* ====================== */
+/* Audio */
+/* ====================== */
+
+.audio-section,
+.audio-card {
+  text-align: center;
+}
+
+.sound-button {
+  width: 92px;
+  height: 92px;
+
+  border-radius: 50%;
+
+  border: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff6cab,
+      #7366ff
+    );
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin: auto;
+
+  box-shadow:
+    0 10px 24px rgba(118,102,255,0.25);
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.sound-button:hover {
+  transform: scale(1.04);
+}
+
+.sound-button:active {
+  transform: scale(0.94);
+}
+
+.sound-button ion-icon {
+  font-size: 40px;
+
+  color: white;
+}
+
+.audio-section h2,
+.audio-card h2 {
+  font-size: 22px;
+
+  font-weight: 700;
+
+  color: #222;
+
+  margin-top: 16px;
+
+  margin-bottom: 8px;
+}
+
+.audio-section p,
+.audio-card p {
+  color: #666;
+
+  font-size: 13px;
+}
+
+/* ====================== */
+/* Options */
+/* ====================== */
+
+.options {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+
+  margin-bottom: 18px;
+}
+
+.option-btn {
+  width: 100%;
+
+  padding: 18px;
+
+  border: none;
+
+  border-radius: 18px;
+
+  background: white;
+
+  color: #333;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.04);
+
+  transition: 0.2s ease;
+}
+
+.option-btn:hover {
+  transform: translateY(-2px);
+}
+
+.option-btn.correct {
+  background:
+    linear-gradient(
+      135deg,
+      #43d17c,
+      #1fbf75
+    );
+
+  color: white;
+}
+
+.option-btn.wrong {
+  background:
+    linear-gradient(
+      135deg,
+      #ff6b6b,
+      #ff4d4d
+    );
+
+  color: white;
+}
+
+/* ====================== */
+/* Result */
+/* ====================== */
+
+.result-box,
+.finish-card,
+.result-card {
+  text-align: center;
+}
+
+.result-box h2 {
+  font-size: 22px;
+
+  font-weight: 700;
+
+  color: #ff758c;
+
+  margin-bottom: 16px;
+}
+
+.meaning-box {
+  background:
+    rgba(255,255,255,0.75);
+
+  border-radius: 20px;
+
+  padding: 20px;
+
+  margin-bottom: 20px;
+}
+
+.korean-word {
+  font-size: 28px;
+
+  font-weight: 700;
+
+  color: #111;
+
+  margin-bottom: 8px;
+}
+
+.meaning-text {
+  color: #666;
+
+  font-size: 15px;
+}
+
+/* ====================== */
+/* Finish */
+/* ====================== */
+
+.finish-emoji {
+  font-size: 70px;
+
+  margin-bottom: 10px;
+}
+
+.finish-card h1,
+.result-card h1 {
+  color: #111;
+
+  font-size: 32px;
+
+  margin-bottom: 10px;
+}
+
+.finish-card p,
+.result-card p {
+  color: #666;
+
+  margin-bottom: 25px;
+}
+
+.score-box {
+  width: 140px;
+  height: 140px;
+
+  margin: auto auto 30px;
+
+  border-radius: 50%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff6cab,
+      #7366ff
+    );
+
+  color: white;
+
+  box-shadow:
+    0 10px 30px rgba(118,102,255,0.25);
+}
+
+.score-box h2 {
+  font-size: 42px;
+
+  margin: 0;
+}
+
+.result-stats {
+  display: flex;
+
+  gap: 12px;
+
+  margin-bottom: 25px;
+}
+
+.result-item {
+  flex: 1;
+
+  background:
+    rgba(255,255,255,0.75);
+
+  padding: 16px;
+
+  border-radius: 18px;
+}
+
+.result-item strong {
+  display: block;
+
+  font-size: 22px;
+
+  margin-bottom: 6px;
+
+  color: #111;
+}
+
+.result-item span {
+  font-size: 13px;
+
+  color: #666;
+}
+
+/* ====================== */
+/* Animation */
+/* ====================== */
+
+.progress-card,
+.audio-section,
+.options,
+.result-box,
+.finish-card,
+.audio-card,
+.result-card {
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====================== */
+/* Mobile */
+/* ====================== */
+
+@media (max-width: 420px) {
+
+  .quiz-container {
+    padding: 16px;
+  }
+
+  .level-container,
+  .result-container {
+    padding: 16px;
+  }
+
+  .quiz-wrapper {
+    padding: 16px;
+  }
+
+  .header-section,
+  .level-section,
+  .progress-card,
+  .audio-section,
+  .result-box,
+  .finish-card,
+  .welcome-card,
+  .audio-card,
+  .result-card {
+    padding: 20px;
+  }
+
+  .header-section h1 {
+    font-size: 24px;
+  }
+
+  .level-card {
+    padding: 16px;
+
+    gap: 14px;
+  }
+
+  .level-card .emoji {
+    font-size: 26px;
+
+    min-width: 36px;
+  }
+
+  .level-card h3 {
+    font-size: 15px;
+  }
+
+  .level-card span {
+    font-size: 12px;
+  }
+
+  .sound-button {
+    width: 78px;
+    height: 78px;
+  }
+
+  .sound-button ion-icon {
+    font-size: 34px;
+  }
+
+  .option-btn {
+    font-size: 14px;
+  }
+
+  .result-stats {
+    flex-direction: column;
+  }
+
+  .score-box {
+    width: 120px;
+    height: 120px;
+  }
+
+  .score-box h2 {
+    font-size: 36px;
+  }
+}

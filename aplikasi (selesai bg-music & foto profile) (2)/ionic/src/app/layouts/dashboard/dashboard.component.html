@@ -1,0 +1,27 @@
+<ion-tabs>
+
+  <!-- Tempat render halaman -->
+  <router-outlet></router-outlet>
+
+
+  <!-- Bottom Navigation -->
+  <ion-tab-bar slot="bottom">
+
+    <ion-tab-button tab="dashboard" [routerLink]="['/dashboard']">
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>dashboard</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="quiz" [routerLink]="['/quiz']">
+      <ion-icon name="game-controller-outline"></ion-icon>
+      <ion-label>Quiz</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="progress" [routerLink]="['/progress']">
+      <ion-icon name="stats-chart-outline"></ion-icon>
+      <ion-label>Progress</ion-label>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+
+</ion-tabs>

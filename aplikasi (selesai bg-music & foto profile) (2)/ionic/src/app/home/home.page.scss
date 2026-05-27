@@ -1,0 +1,190 @@
+.home-bg {
+
+  --background:
+    linear-gradient(
+      180deg,
+      #667eea 0%,
+      #764ba2 100%
+    );
+}
+
+.overlay {
+
+  min-height: 100vh;
+
+  padding: 28px;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+}
+
+.hero-section {
+
+  text-align: center;
+
+  color: white;
+
+  animation: fadeDown 0.7s ease;
+}
+
+.logo-wrapper {
+
+  margin-bottom: 24px;
+}
+
+.logo-circle {
+
+  width: 120px;
+  height: 120px;
+
+  margin: auto;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.18);
+
+  backdrop-filter: blur(14px);
+
+  border: 2px solid rgba(255,255,255,0.3);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.15);
+
+  ion-icon {
+
+    font-size: 58px;
+    color: white;
+  }
+}
+
+.app-title {
+
+  font-size: 48px;
+  font-weight: bold;
+
+  margin-bottom: 12px;
+}
+
+.app-subtitle {
+
+  font-size: 17px;
+
+  opacity: 0.9;
+
+  line-height: 1.5;
+}
+
+.feature-list {
+
+  margin-top: 40px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+
+  animation: fadeUp 0.8s ease;
+}
+
+.feature-card {
+
+  padding: 18px;
+
+  border-radius: 22px;
+
+  background: rgba(255,255,255,0.18);
+
+  backdrop-filter: blur(12px);
+
+  color: white;
+
+  font-weight: 500;
+
+  border: 1px solid rgba(255,255,255,0.2);
+
+  box-shadow:
+    0 6px 20px rgba(0,0,0,0.08);
+}
+
+.action-section {
+
+  margin-top: 40px;
+
+  animation: fadeUp 1s ease;
+}
+
+.login-btn {
+
+  height: 52px;
+
+  font-weight: bold;
+
+  --border-radius: 18px;
+
+  --background:
+    linear-gradient(
+      90deg,
+      #ff758c,
+      #ff7eb3
+    );
+}
+
+.register-btn {
+
+  margin-top: 16px;
+
+  height: 52px;
+
+  --border-radius: 18px;
+
+  --border-color: white;
+
+  color: white;
+}
+
+.footer-text {
+
+  text-align: center;
+
+  margin-top: 22px;
+
+  color: rgba(255,255,255,0.85);
+
+  font-size: 14px;
+}
+
+@keyframes fadeDown {
+
+  from {
+
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  to {
+
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+
+  from {
+
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

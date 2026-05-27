@@ -1,0 +1,66 @@
+<ion-content [fullscreen]="true" class="progress-bg">
+
+  <!-- HEADER -->
+  <div class="header">
+
+    <h1>📊 Learning Progress</h1>
+    <p>Keep learning Korean every day!</p>
+
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="glass-card">
+
+    <h2>🔥 Your Stats</h2>
+
+    <div class="stats-grid">
+
+      <div class="stat-item">
+        <h3>{{ progress?.level || 1 }}</h3>
+        <p>Level</p>
+      </div>
+
+      <div class="stat-item">
+        <h3>{{ progress?.xp || 0 }}</h3>
+        <p>XP</p>
+      </div>
+
+      <div class="stat-item">
+        <h3>{{ progress?.streak_days || 0 }}</h3>
+        <p>Streak</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- XP PROGRESS -->
+  <div class="progress-card">
+
+    <h2>⚡ XP Progress</h2>
+
+    <div class="xp-bar">
+
+      <div
+        class="xp-fill"
+        [style.width.%]="progressPercent">
+      </div>
+
+    </div>
+
+    <p>{{ progress?.xp || 0 }} / 100 XP</p>
+
+  </div>
+
+  <!-- MOTIVATION -->
+  <div class="motivation-card">
+
+    <h2>💜 Keep Going!</h2>
+
+    <p>
+      Small progress every day leads to big results.
+    </p>
+
+  </div>
+
+</ion-content>

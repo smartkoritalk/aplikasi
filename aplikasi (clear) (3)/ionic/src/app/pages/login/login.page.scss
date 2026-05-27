@@ -1,0 +1,327 @@
+.login-bg {
+
+  --background:
+    linear-gradient(
+      180deg,
+      #f8a5b6 0%,
+      #ffd3dc 100%
+    );
+}
+
+/* =======================
+   WRAPPER
+======================= */
+
+.overlay {
+
+  min-height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  padding: 22px;
+
+  overflow-y: auto;
+}
+
+/* =======================
+   HERO
+======================= */
+
+.hero-section {
+
+  text-align: center;
+
+  color: white;
+
+  margin-bottom: 28px;
+}
+
+.logo-circle {
+
+  width: 92px;
+
+  height: 92px;
+
+  border-radius: 50%;
+
+  margin: 0 auto 18px;
+
+  background: rgba(255,255,255,0.18);
+
+  border: 2px solid rgba(255,255,255,0.25);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.08);
+
+  ion-icon {
+
+    font-size: 42px;
+
+    color: white;
+  }
+}
+
+.app-title {
+
+  font-size: 38px;
+
+  font-weight: 800;
+
+  margin: 0;
+
+  line-height: 1.1;
+
+  letter-spacing: -1px;
+
+  word-break: break-word;
+}
+
+.hero-section p {
+
+  margin-top: 10px;
+
+  font-size: 15px;
+
+  opacity: 0.95;
+
+  font-weight: 400;
+}
+
+/* =======================
+   LOGIN CARD
+======================= */
+
+.login-card {
+
+  background: rgba(255,255,255,0.95);
+
+  border-radius: 30px;
+
+  padding: 28px 24px;
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.08);
+
+  animation: fadeUp 0.5s ease;
+}
+
+.login-card h2 {
+
+  text-align: center;
+
+  color: #ff6f91;
+
+  font-size: 34px;
+
+  font-weight: 800;
+
+  margin-bottom: 26px;
+
+  line-height: 1.2;
+}
+
+/* =======================
+   INPUT
+======================= */
+
+.custom-input {
+
+  height: 56px;
+
+  background: #fff;
+
+  border-radius: 16px;
+
+  margin-bottom: 16px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 16px;
+
+  border: 1px solid #f3f3f3;
+
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.04);
+
+  transition: 0.2s;
+}
+
+.custom-input:focus-within {
+
+  border-color: #ff8aa5;
+
+  box-shadow:
+    0 0 0 4px rgba(255,117,140,0.12);
+}
+
+.custom-input ion-icon {
+
+  font-size: 20px;
+
+  color: #ff7e9d;
+
+  margin-right: 12px;
+}
+
+.custom-input input {
+
+  width: 100%;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  font-size: 15px;
+
+  color: #333;
+}
+
+.custom-input input::placeholder {
+
+  color: #aaa;
+}
+
+/* =======================
+   FORGOT
+======================= */
+
+.forgot-link {
+
+  text-align: right;
+
+  margin-top: 4px;
+
+  margin-bottom: 20px;
+}
+
+.forgot-link span {
+
+  color: #ff6f91;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+/* =======================
+   BUTTON
+======================= */
+
+.login-btn {
+
+  margin-top: 8px;
+
+  height: 54px;
+
+  --border-radius: 16px;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  text-transform: none;
+
+  letter-spacing: 0.3px;
+
+  --background:
+    linear-gradient(
+      90deg,
+      #ff6f91,
+      #ff8fb1
+    );
+
+  --box-shadow:
+    0 10px 20px rgba(255,111,145,0.3);
+}
+
+/* =======================
+   REGISTER
+======================= */
+
+.register-text {
+
+  text-align: center;
+
+  margin-top: 22px;
+
+  font-size: 14px;
+
+  color: #777;
+}
+
+.register-text span {
+
+  color: #ff6f91;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+/* =======================
+   ANIMATION
+======================= */
+
+@keyframes fadeUp {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(20px);
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* =======================
+   SMALL DEVICES
+======================= */
+
+@media (max-height: 700px) {
+
+  .overlay {
+
+    justify-content: flex-start;
+
+    padding-top: 30px;
+  }
+
+  .hero-section {
+
+    margin-bottom: 20px;
+  }
+
+  .app-title {
+
+    font-size: 32px;
+  }
+
+  .login-card {
+
+    padding: 24px 20px;
+  }
+}

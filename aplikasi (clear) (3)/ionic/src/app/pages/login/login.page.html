@@ -1,0 +1,89 @@
+<ion-content [fullscreen]="true" class="login-bg">
+
+  <div class="overlay">
+
+    <!-- HERO -->
+    <div class="hero-section">
+
+      <div class="logo-circle">
+        <ion-icon name="book-outline"></ion-icon>
+      </div>
+
+      <h1 class="app-title">
+        Smartkoritalk
+      </h1>
+
+      <p>
+        Learn Korean language 
+      </p>
+
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div class="login-card">
+
+      <h2>Welcome Back 👋</h2>
+
+      <!-- EMAIL -->
+      <div class="custom-input">
+
+        <ion-icon
+          name="mail-outline">
+        </ion-icon>
+
+        <input
+          type="email"
+          placeholder="Email"
+          [(ngModel)]="email" />
+
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="custom-input">
+
+        <ion-icon
+          name="lock-closed-outline">
+        </ion-icon>
+
+        <input
+          type="password"
+          placeholder="Password"
+          [(ngModel)]="password" />
+
+      </div>
+
+      <!-- FORGOT -->
+      <div class="forgot-link">
+
+        <span routerLink="/forgot-password">
+          Forgot Password?
+        </span>
+
+      </div>
+
+      <!-- BUTTON -->
+      <ion-button
+        expand="block"
+        class="login-btn"
+        (click)="login()">
+
+        Login
+
+      </ion-button>
+
+      <!-- REGISTER -->
+      <div class="register-text">
+
+        Belum punya akun?
+
+        <span routerLink="/register">
+          Register
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

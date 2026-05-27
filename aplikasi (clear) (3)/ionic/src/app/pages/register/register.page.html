@@ -1,0 +1,64 @@
+<ion-content [fullscreen]="true" class="register-bg">
+
+  <div class="overlay">
+    
+    <!-- HERO -->
+    <div class="hero-section">
+      <div class="logo-circle">
+        <ion-icon name="sparkles-outline"></ion-icon>
+      </div>
+      <h1>Create Account</h1>
+      <p>Start your Korean learning journey 💜</p>
+    </div>
+
+    <!-- REGISTER CARD -->
+    <div class="register-card">
+      <h2>Join Smartkoritalk✨</h2>
+
+      <!-- NAME -->
+      <div class="custom-input">
+        <ion-icon name="person-outline"></ion-icon>
+        <input type="text" placeholder="Nama" [(ngModel)]="name" />
+      </div>
+
+      <!-- EMAIL -->
+      <div class="custom-input">
+        <ion-icon name="mail-outline"></ion-icon>
+        <input type="email" placeholder="Email" [(ngModel)]="email" />
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="custom-input">
+        <ion-icon name="lock-closed-outline"></ion-icon>
+        <input type="password" placeholder="Password" [(ngModel)]="password" />
+      </div>
+
+      <!-- REGISTER BUTTON -->
+      <ion-button
+        expand="block"
+        class="register-btn"
+        (click)="register()"
+        [disabled]="loading">
+        {{ loading ? 'Loading...' : 'Create Account' }}
+      </ion-button>
+
+      <!-- LOGIN -->
+      <div class="login-text">
+        Sudah punya akun?
+        <span routerLink="/login">Login</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NOTIFIKASI (Diletakkan di luar overlay agar tidak merusak layout flex) -->
+  <ion-toast
+    [isOpen]="isToastOpen"
+    message="Registrasi berhasil! Selamat bergabung di Smartkoritalk 🎉"
+    [duration]="3000"
+    position="top"
+    color="success"
+    (didDismiss)="setToastOpen(false)">
+  </ion-toast>
+
+</ion-content>
